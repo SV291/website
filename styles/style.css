@@ -312,23 +312,74 @@ main {
   }
 }
 
+
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accent {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+main {
+  animation: appear 500ms ease-out both;
+}
+
+.badge-accent {
+  display: inline-block;
+  background-color: #d3b671;
+  animation: accent 800ms ease 2;
+}
+
+.cards-container > section {
+  animation-name: appear;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+.cards-container > section:nth-child(2) { animation-delay: 150ms; }
+.cards-container > section:nth-child(3) { animation-delay: 300ms; }
+.cards-container > section:nth-child(4) { animation-delay: 450ms; }
+
+.reg a { position: relative; } 
+.reg a.active::after, .reg a:hover::after, .reg a:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: 2px;
+  height: 3px;
+  background-color: #e2f19d;
+  animation: line 300ms ease-out forwards;
+}
+
+.but:hover, .but:focus-visible {
+  animation-name: accent;
+  animation-duration: 800ms;
+  animation-iteration-count: 2;
+  animation-direction: alternate;
+}
+
+.but:active {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reg a,
-  #main-nav a,
-  .but,
-  .foo,
-  .doo,
-  #main-nav,
-  .roo img {
+  main, .badge-accent, .cards-container > section, .reg a::after, .but:hover, .but:focus-visible {
+    animation: none;
+  }
+  .reg a, #main-nav a, .but, .foo, .doo, #main-nav, .roo img {
     transition: none;
   }
-
-  .foo:hover,
-  .doo:hover,
-  #main-nav:hover,
-  .foo:hover .roo img,
-  #main-nav a:hover,
-  .but:active {
+  .foo:hover, .doo:hover, #main-nav:hover, .foo:hover .roo img, #main-nav a:hover, .but:active {
     transform: none;
   }
 }
+
