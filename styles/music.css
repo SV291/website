@@ -285,8 +285,60 @@ html, body {
   }
 }
 
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accent {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.badge-accent {
+  display: inline-block;
+  background-color: #d3b671;
+  animation: accent 800ms ease 2;
+}
+
+.audio {
+  animation-name: appear;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+.audio:nth-of-type(2) { animation-delay: 150ms; }
+.audio:nth-of-type(3) { animation-delay: 300ms; }
+
+.reg a { position: relative; }
+.reg a.active::after, .reg a:hover::after, .reg a:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: 2px;
+  height: 3px;
+  background-color: #e2f19d;
+  animation: line 300ms ease-out forwards;
+}
+
+.but:hover, .but:focus-visible {
+  animation-name: accent;
+  animation-duration: 800ms;
+  animation-iteration-count: 2;
+  animation-direction: alternate;
+}
+
+.but:active {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ba {
+  .ba, .badge-accent, .audio, .reg a::after, .but:hover, .but:focus-visible {
     animation: none;
   }
 
